@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NexusGames</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f1f3fa;--panel:#fff;--panel2:#e6e9f5;--tx:#141a33;--mut:#5a6385;--ac:#0a7fb0;--acx:#fff;--hot:#d6304a;--ok:#16895a;--line:#d3d8ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1327;--panel:#171f3d;--panel2:#212b52;--tx:#e8ecff;--mut:#98a3cf;--ac:#4cd3ff;--acx:#04202c;--hot:#ff6178;--ok:#4fdc9c;--line:#2b3665}}
+:root[data-theme=dark]{--bg:#0e1327;--panel:#171f3d;--panel2:#212b52;--tx:#e8ecff;--mut:#98a3cf;--ac:#4cd3ff;--acx:#04202c;--hot:#ff6178;--ok:#4fdc9c;--line:#2b3665}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 'Sora',system-ui,-apple-system,'Segoe UI',sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;background:none;border:0}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 200deg,var(--ac),#7a5cff,var(--hot),var(--ac));display:inline-block}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--mut);font-weight:600}
+nav button[aria-current=true]{background:var(--panel2);color:var(--tx)}
+.search{flex:1;min-width:180px}
+.search input{width:100%;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.ibtn{position:relative;background:var(--panel2);border:0;border-radius:10px;padding:9px 13px;font-weight:600}
+.cnt{position:absolute;top:-6px;right:-6px;background:var(--hot);color:#fff;border-radius:99px;font-size:11px;min-width:19px;height:19px;display:grid;place-items:center}
+main{max-width:1200px;margin:auto;padding:16px}
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;padding:28px;color:#fff;isolation:isolate}
+.hero .bgc{position:absolute;inset:0;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,25,.85),rgba(5,8,25,.1) 70%);z-index:-1}
+.hero h2{font-size:clamp(28px,5vw,46px);margin:0 0 6px;letter-spacing:-1px;line-height:1.05}
+.hero p{margin:0 0 14px;max-width:520px;opacity:.92}
+.dots{position:absolute;right:18px;bottom:18px;display:flex;gap:6px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0}
+.dots button[aria-current=true]{background:#fff;width:24px;border-radius:6px}
+.btn{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.sec{background:var(--panel2);color:var(--tx)}
+.btn.ghost{background:rgba(255,255,255,.2);color:#fff}
+.price{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.off{background:var(--ok);color:#04150e;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:800}
+@media(prefers-color-scheme:light){.off{color:#fff}}
+.old{color:var(--mut);text-decoration:line-through;font-weight:400;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 15px;font-weight:600;color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 14px;flex-wrap:wrap}
+.tools h3{margin:0;font-size:20px}
+select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.cover{height:130px;position:relative;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;cursor:pointer;border:0;text-align:left;width:100%}
+.cover span{text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.cover .off{position:absolute;top:10px;right:10px}
+.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{color:var(--mut);font-size:13px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{background:var(--panel2);border-radius:6px;padding:1px 8px;font-size:12px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.heart{background:none;border:0;font-size:20px;line-height:1;color:var(--mut)}
+.heart[aria-pressed=true]{color:var(--hot)}
+.stars{color:#f5b301;font-size:13px}
+.empty{padding:50px 10px;text-align:center;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(3,6,18,.65);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.modal{background:var(--panel);border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.modal .cover{height:210px;font-size:34px;cursor:default;padding:20px}
+.mb{padding:20px;display:grid;gap:14px}
+.x{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:50%;width:34px;height:34px;z-index:2}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px}
+.req div{background:var(--panel2);padding:10px;border-radius:10px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.items{flex:1;overflow:auto;display:grid;gap:10px;align-content:start;margin:12px 0}
+.it{display:flex;gap:10px;align-items:center;background:var(--panel2);border-radius:10px;padding:8px}
+.it i{width:48px;height:48px;border-radius:8px;flex:none}
+.it div{flex:1;min-width:0}
+.it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm{background:none;border:0;color:var(--hot);font-size:18px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:10px}
+.pay{display:grid;gap:8px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,80px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60;transition:transform .25s;font-weight:600}
+.toast.on{transform:translate(-50%,0)}
+footer{max-width:1200px;margin:30px auto 10px;padding:16px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.lib{display:grid;gap:10px}
+.lib .it{background:var(--panel)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:560px){.req{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<button class="logo" id="home"><i></i>NexusGames</button>
+<nav id="nav"></nav>
+<div class="search"><input id="q" type="search" placeholder="Buscar jogos, gêneros ou tags" aria-label="Buscar jogos"></div>
+<button class="ibtn" id="wl" aria-label="Lista de desejos">♥ Desejos<span class="cnt" id="wc">0</span></button>
+<button class="ibtn" id="ct" aria-label="Carrinho">Carrinho<span class="cnt" id="cc">0</span></button>
+</div></header>
+<main id="app"></main>
+<footer>NexusGames é uma loja de demonstração. Os jogos, estúdios e preços são fictícios e nenhuma compra real é feita. Preços em reais (R$).</footer>
+
+<div class="ov" id="mov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="dov"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+<div class="row"><h3 style="margin:0" id="dt">Carrinho</h3><button class="x" style="position:static;background:var(--panel2);color:var(--tx)" id="dx" aria-label="Fechar">✕</button></div>
+<div class="items" id="items"></div>
+<div id="foot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const G=[
+{id:1,t:"Void Runner 2099",g:"Ação",p:129.9,d:0,r:4.7,y:2026,dev:"Hexlight Studio",tg:["Cyberpunk","Ação","Single-player"],c:["#1b1464","#ff2e93"],ds:"Corra por megacidades flutuantes, hackeie drones e enfrente corporações em combates acelerados de parkour e tiroteio."},
+{id:2,t:"Aldeia de Cinza",g:"RPG",p:99.9,d:30,r:4.8,y:2025,dev:"Pedra & Fogo",tg:["Mundo aberto","Fantasia","Single-player"],c:["#3d1f0f","#f08a24"],ds:"Reconstrua uma aldeia destruída por um dragão e decida quem merece sua confiança em um RPG de 80 horas."},
+{id:3,t:"Pixel Farm Valley",g:"Simulação",p:39.9,d:20,r:4.9,y:2024,dev:"Tiny Roots",tg:["Relaxante","Fazenda","Co-op"],c:["#0f5132","#b6f26b"],ds:"Plante, crie animais, pesque e faça amigos na vila. Jogue sozinho ou com até 4 amigos."},
+{id:4,t:"Arena Clash Online",g:"Multijogador",p:0,d:0,r:4.2,y:2025,dev:"Nexus Originals",tg:["Grátis","PvP","Competitivo"],c:["#0b3a6b","#35c8ff"],ds:"Partidas 5v5 de 12 minutos com 40 heróis. Grátis para jogar, com passe de temporada opcional."},
+{id:5,t:"Corredor Fantasma",g:"Terror",p:59.9,d:50,r:4.5,y:2026,dev:"Sombra Digital",tg:["Terror","Atmosférico","VR"],c:["#0a0a0f","#5b6b7a"],ds:"Explore um hospital abandonado onde cada porta fecha atrás de você. Sobreviva usando apenas uma lanterna e o som."},
+{id:6,t:"Turbo Rally Legends",g:"Corrida",p:149.9,d:25,r:4.4,y:2026,dev:"Apex Motion",tg:["Corrida","Simulador","Multijogador"],c:["#6b0f1a","#ffb703"],ds:"Mais de 200 carros, clima dinâmico e campeonatos online com suporte a volante."},
+{id:7,t:"Estratégia Imperium",g:"Estratégia",p:79.9,d:40,r:4.6,y:2023,dev:"Marmore Games",tg:["4X","Histórico","Turnos"],c:["#3b2f1c","#d9b45f"],ds:"Conduza uma civilização da Idade da Pedra até a era espacial. Cada decisão muda o rumo da história."},
+{id:8,t:"Luna & o Gato Sonhador",g:"Aventura",p:49.9,d:0,r:4.9,y:2025,dev:"Papel Azul",tg:["Puzzle","Fofo","Indie"],c:["#2d1b69","#ffd6f6"],ds:"Entre nos sonhos de um gato gigante e resolva enigmas desenhados à mão em uma aventura emocionante."},
+{id:9,t:"Mecha Frontier",g:"Ação",p:119.9,d:15,r:4.3,y:2025,dev:"Hexlight Studio",tg:["Mechas","Co-op","Ação"],c:["#102a43","#ff7a18"],ds:"Monte seu mecha, escolha o armamento e defenda colônias humanas em missões cooperativas de até 4 jogadores."},
+{id:10,t:"Reino dos Dados",g:"Estratégia",p:34.9,d:60,r:4.6,y:2022,dev:"Mesa Redonda",tg:["Cartas","Roguelike","Indie"],c:["#1d3557","#e63946"],ds:"Um roguelike de baralho onde cada rodada de dados pode virar o jogo. Mais de 300 cartas para colecionar."},
+{id:11,t:"Oceano Profundo",g:"Aventura",p:89.9,d:35,r:4.7,y:2024,dev:"Maré Alta",tg:["Exploração","Sobrevivência","Mundo aberto"],c:["#012a4a","#2ec4b6"],ds:"Construa bases submarinas, descubra criaturas bioluminescentes e desvende o mistério do abismo."},
+{id:12,t:"Goal Master 27",g:"Esportes",p:199.9,d:10,r:4.0,y:2026,dev:"Apex Motion",tg:["Futebol","Esportes","Online"],c:["#0b6e4f","#f4f1de"],ds:"Elenco atualizado, modo carreira renovado e ligas online com milhões de jogadores."}
+];
+const F=[1,2,5,8];
+const CATS=["Todos","Ação","RPG","Aventura","Estratégia","Simulação","Corrida","Terror","Esportes","Multijogador"];
+const $=s=>document.querySelector(s);
+const fmt=n=>n===0?"Grátis":n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const fin=g=>+(g.p*(1-g.d/100)).toFixed(2);
+const grad=g=>`linear-gradient(135deg,${g.c[0]},${g.c[1]})`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={cart:[],wish:[],lib:[],view:"loja",cat:"Todos",sort:"pop",q:"",slide:0,pay:"Pix"};
+try{const s=JSON.parse(localStorage.getItem("nexus")||"null");if(s)S={...S,...s,q:"",view:"loja",cat:"Todos"}}catch(e){}
+const save=()=>{try{localStorage.setItem("nexus",JSON.stringify({cart:S.cart,wish:S.wish,lib:S.lib}))}catch(e){}};
+const byId=id=>G.find(g=>g.id===id);
+let timer;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(timer);timer=setTimeout(()=>t.classList.remove("on"),2200)}
+function stars(r){return `<span class="stars" aria-label="Nota ${r} de 5">${"★".repeat(Math.round(r))}${"☆".repeat(5-Math.round(r))}</span> <span class="meta">${r.toFixed(1)}</span>`}
+function priceHtml(g){const f=fin(g);return g.d?`<span class="price"><span class="off">-${g.d}%</span><span><span class="old">${fmt(g.p)}</span><br>${fmt(f)}</span></span>`:`<span class="price">${fmt(g.p)}</span>`}
+function card(g){
+const own=S.lib.includes(g.id),inC=S.cart.includes(g.id);
+return `<article class="card"><button class="cover" style="background:${grad(g)}" data-open="${g.id}" aria-label="Ver detalhes de ${esc(g.t)}"><span>${esc(g.t)}</span>${g.d?`<span class="off">-${g.d}%</span>`:""}</button>
+<div class="info"><div class="meta">${g.g} · ${g.y}</div><div>${stars(g.r)}</div>
+<div class="tags">${g.tg.slice(0,2).map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+<div class="row">${priceHtml(g)}<span>
+<button class="heart" data-w="${g.id}" aria-pressed="${S.wish.includes(g.id)}" aria-label="Lista de desejos">${S.wish.includes(g.id)?"♥":"♡"}</button>
+${own?`<button class="btn sec" data-lib>Na biblioteca</button>`:inC?`<button class="btn sec" data-cart>No carrinho</button>`:`<button class="btn" data-add="${g.id}">${g.p===0?"Obter":"Comprar"}</button>`}</span></div></div></article>`}
+function list(){
+let r=G.filter(g=>(S.cat==="Todos"||g.g===S.cat)&&(!S.q||(g.t+g.g+g.tg.join(" ")+g.dev).toLowerCase().includes(S.q.toLowerCase())));
+if(S.view==="promo")r=r.filter(g=>g.d>0);
+if(S.view==="gratis")r=r.filter(g=>g.p===0);
+const s=S.sort;
+r=[...r].sort((a,b)=>s==="menor"?fin(a)-fin(b):s==="maior"?fin(b)-fin(a):s==="desc"?b.d-a.d:s==="nome"?a.t.localeCompare(b.t):b.r-a.r);
+return r}
+function render(){
+$("#nav").innerHTML=[["loja","Loja"],["promo","Promoções"],["gratis","Grátis"],["lib","Biblioteca"]].map(([k,l])=>`<button data-v="${k}" ${S.view===k?'aria-current="true"':""}>${l}${k==="lib"&&S.lib.length?` (${S.lib.length})`:""}</button>`).join("");
+$("#cc").textContent=S.cart.length;$("#wc").textContent=S.wish.length;
+let h="";
+if(S.view==="lib"){
+h=`<div class="tools"><h3>Sua biblioteca</h3></div>`+(S.lib.length?`<div class="lib">${S.lib.map(id=>{const g=byId(id);return `<div class="it"><i style="background:${grad(g)}"></i><div><b>${esc(g.t)}</b><span class="meta">${g.dev}</span></div><button class="btn">Instalar</button></div>`}).join("")}</div>`:`<div class="empty">Sua biblioteca está vazia. Compre um jogo na loja para vê-lo aqui.</div>`);
+}else if(S.view==="wish"){
+const w=S.wish.map(byId);
+h=`<div class="tools"><h3>Lista de desejos</h3></div>`+(w.length?`<div class="grid">${w.map(card).join("")}</div>`:`<div class="empty">Nenhum jogo na lista. Toque no ♡ de um jogo para salvá-lo.</div>`);
+}else{
+if(S.view==="loja"&&!S.q&&S.cat==="Todos"){
+const f=byId(F[S.slide]);
+h+=`<section class="hero"><div class="bgc" style="background:${grad(f)}"></div><div><div class="meta" style="color:#fff;opacity:.85">Destaque · ${f.g}</div><h2>${esc(f.t)}</h2><p>${esc(f.ds)}</p><div class="price" style="gap:12px">${priceHtml(f)}<button class="btn" data-open="${f.id}">Ver jogo</button><button class="btn ghost" data-w="${f.id}">${S.wish.includes(f.id)?"♥ Salvo":"♡ Desejar"}</button></div></div><div class="dots">${F.map((_,i)=>`<button data-s="${i}" aria-label="Destaque ${i+1}" ${i===S.slide?'aria-current="true"':""}></button>`).join("")}</div></section>`}
+const r=list();
+const title=S.view==="promo"?"Promoções":S.view==="gratis"?"Jogos grátis":S.q?`Resultados para “${esc(S.q)}”`:"Todos os jogos";
+h+=`<div class="chips" role="group" aria-label="Categorias">${CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cat===c}">${c}</button>`).join("")}</div>
+<div class="tools"><h3>${title} <span class="meta">(${r.length})</span></h3><label class="meta">Ordenar por <select id="sort">${[["pop","Mais bem avaliados"],["desc","Maior desconto"],["menor","Menor preço"],["maior","Maior preço"],["nome","Nome (A–Z)"]].map(([v,l])=>`<option value="${v}" ${S.sort===v?"selected":""}>${l}</option>`).join("")}</select></label></div>`;
+h+=r.length?`<div class="grid">${r.map(card).join("")}</div>`:`<div class="empty">Nenhum jogo encontrado. Tente outra busca ou categoria.</div>`;
+}
+$("#app").innerHTML=h;
+drawer()}
+function drawer(){
+const items=S.cart.map(byId),tot=items.reduce((a,g)=>a+fin(g),0);
+$("#dt").textContent=`Carrinho (${items.length})`;
+$("#items").innerHTML=items.length?items.map(g=>`<div class="it"><i style="background:${grad(g)}"></i><div><b>${esc(g.t)}</b><span class="meta">${fmt(fin(g))}</span></div><button class="rm" data-rm="${g.id}" aria-label="Remover ${esc(g.t)}">✕</button></div>`).join(""):`<div class="empty">Seu carrinho está vazio. Adicione um jogo para começar.</div>`;
+$("#foot").innerHTML=items.length?`<div class="pay"><label class="meta">Forma de pagamento<select id="pay" style="width:100%">${["Pix","Cartão de crédito","Boleto"].map(p=>`<option ${S.pay===p?"selected":""}>${p}</option>`).join("")}</select></label></div><div class="total"><span>Total</span><span>${fmt(tot)}</span></div><button class="btn" style="width:100%" data-buy>Finalizar compra</button>`:"";
+}
+function openD(on){$("#drawer").classList.toggle("on",on);$("#dov").classList.toggle("on",on)}
+function openM(id){
+const g=byId(id),own=S.lib.includes(id),inC=S.cart.includes(id);
+$("#modal").innerHTML=`<button class="x" data-close aria-label="Fechar">✕</button><div class="cover" style="background:${grad(g)}"><span>${esc(g.t)}</span></div><div class="mb"><div class="meta">${g.g} · ${g.y} · ${esc(g.dev)}</div><div>${stars(g.r)}</div><p style="margin:0">${esc(g.ds)}</p><div class="tags">${g.tg.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+<div class="req"><div><b>Mínimos</b><br>Windows 10 · 8 GB RAM · GTX 960 · 40 GB livres</div><div><b>Recomendados</b><br>Windows 11 · 16 GB RAM · RTX 3060 · 40 GB SSD</div></div>
+<div class="row">${priceHtml(g)}<span><button class="heart" data-w="${g.id}" aria-pressed="${S.wish.includes(id)}" aria-label="Lista de desejos">${S.wish.includes(id)?"♥":"♡"}</button> ${own?`<button class="btn sec" data-lib>Na biblioteca</button>`:inC?`<button class="btn sec" data-cart>No carrinho</button>`:`<button class="btn" data-add="${g.id}">${g.p===0?"Obter":"Adicionar ao carrinho"}</button>`}</span></div></div>`;
+$("#mov").classList.add("on");$("#modal").dataset.id=id}
+function closeM(){$("#mov").classList.remove("on")}
+function add(id){if(!S.cart.includes(id)&&!S.lib.includes(id)){S.cart.push(id);save();toast("Adicionado ao carrinho");}}
+document.addEventListener("click",e=>{
+const t=e.target.closest("button,.ov");if(!t)return;
+const d=t.dataset;
+if(t.id==="mov"&&e.target===t){closeM();return}
+if(t.id==="dov"){openD(false);return}
+if(t.id==="home"){S.view="loja";S.cat="Todos";S.q="";$("#q").value="";render();scrollTo(0,0);return}
+if(d.v){S.view=d.v;render();return}
+if("close"in d){closeM();return}
+if(d.open){openM(+d.open);return}
+if(d.s){S.slide=+d.s;render();return}
+if(d.c){S.cat=d.c;render();return}
+if(d.add){const id=+d.add;add(id);render();if($("#mov").classList.contains("on"))openM(id);return}
+if(d.w){const id=+d.w,i=S.wish.indexOf(id);i<0?(S.wish.push(id),toast("Salvo na lista de desejos")):(S.wish.splice(i,1),toast("Removido da lista de desejos"));save();render();if($("#mov").classList.contains("on"))openM(id);return}
+if("cart"in d){closeM();openD(true);return}
+if("lib"in d){closeM();S.view="lib";render();return}
+if(d.rm){S.cart=S.cart.filter(x=>x!==+d.rm);save();render();return}
+if("buy"in d){const n=S.cart.length;S.lib.push(...S.cart);S.cart=[];save();openD(false);S.view="lib";render();toast(`Compra concluída: ${n} ${n>1?"jogos adicionados":"jogo adicionado"} à biblioteca`);return}
+if(t.id==="ct"){openD(true);return}
+if(t.id==="dx"){openD(false);return}
+if(t.id==="wl"){S.view="wish";render();scrollTo(0,0);return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="sort"){S.sort=e.target.value;render()}if(e.target.id==="pay")S.pay=e.target.value});
+$("#q").addEventListener("input",e=>{S.q=e.target.value.trim();if(S.view==="lib"||S.view==="wish")S.view="loja";render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();openD(false)}});
+setInterval(()=>{if(S.view==="loja"&&!S.q&&S.cat==="Todos"&&!$("#mov").classList.contains("on")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){S.slide=(S.slide+1)%F.length;render()}},7000);
+render();
+</script>
+</body>
+</html>
